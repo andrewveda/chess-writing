@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5efe0" />
+
+  <!-- ============================================================
+       STUDENT: Edit the three lines below
+       ============================================================ -->
+  <meta name="description" content="Prompt Engineering Portfolio – [Your Name]" />
+  <title>[Your Name] · Prompt Engineering Portfolio</title>
+  <!-- ============================================================ -->
+
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Fonts: Cormorant Garamond (display) + IM Fell English (editorial) + Jost (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — antique gold & light cream palette
+       ============================================================ */
+    :root {
+      --cream:        #faf6ee;
+      --cream-deep:   #f2ead8;
+      --cream-dark:   #e8dcc4;
+      --gold:         #b8973a;
+      --gold-light:   #d4af5a;
+      --gold-pale:    #e8d48a;
+      --gold-dark:    #8a6e22;
+      --ink:          #2c2418;
+      --ink-mid:      #4a3c28;
+      --ink-muted:    #7a6a52;
+      --ink-faint:    #b8a888;
+      --rule:         rgba(184,151,58,0.35);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-editorial:'IM Fell English', Georgia, serif;
+      --font-body:    'Jost', sans-serif;
+
+      --page-max:     860px;
+      --radius-sm:    4px;
+      --radius:       8px;
+      --shadow:       0 2px 24px rgba(44,36,24,0.10);
+      --shadow-lg:    0 8px 48px rgba(44,36,24,0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle parchment texture via SVG noise */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    /* ============================================================
+       ORNAMENTAL RULE
+       ============================================================ */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+      margin: 0 auto 32px;
+      opacity: 0.7;
+    }
+
+    .rule {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 40px auto;
+      max-width: var(--page-max);
+    }
+
+    .rule-ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: var(--page-max);
+      margin: 40px auto;
+      padding: 0 5vw;
+    }
+
+    .rule-ornament::before,
+    .rule-ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .rule-ornament span {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+    }
+
+    /* ============================================================
+       MASTHEAD
+       ============================================================ */
+    .masthead {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 64px 5vw 56px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease both;
+    }
+
+    /* Decorative corner filigree */
+    .masthead::before,
+    .masthead::after {
+      content: '❧';
+      position: absolute;
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.08;
+      line-height: 1;
+    }
+    .masthead::before { top: -8px; left: 16px; }
+    .masthead::after  { bottom: -8px; right: 16px; transform: rotate(180deg); }
+
+    .masthead-course {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    /* ── STUDENT: replace placeholder text in h1 ── */
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .masthead-name {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-faint);
+      margin-top: 18px;
+      letter-spacing: 0.05em;
+    }
+
+    .masthead-gold-rule {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 24px auto 0;
+    }
+
+    /* ============================================================
+       PAGE WRAPPER
+       ============================================================ */
+    .page {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 5vw;
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+       ============================================================ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .section-header h2 em { font-style: italic; color: var(--gold-dark); }
+
+    /* ============================================================
+       INTRO / ABOUT CARD  ← STUDENT FILLS THIS IN
+       ============================================================ */
+    .intro-card {
+      background: var(--cream-deep);
+      border: 1px solid var(--cream-dark);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 40px 44px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .intro-card p {
+      font-size: 1.05rem;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    .intro-card .placeholder {
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+
+    /* ============================================================
+       TOPIC BADGE
+       ============================================================ */
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--gold-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      margin: 28px 0 0;
+    }
+
+    .topic-badge::before {
+      content: '✦';
+      color: var(--gold);
+      font-style: normal;
+      font-size: 0.7rem;
+    }
+
+    /* ============================================================
+       PROMPT LOG TABLE  ← STUDENT FILLS IN ROWS
+       ============================================================ */
+    .prompt-log-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--cream-dark);
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+
+    .prompt-log {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.88rem;
+    }
+
+    .prompt-log thead tr {
+      background: var(--ink);
+    }
+
+    .prompt-log thead th {
+      padding: 14px 18px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .prompt-log tbody tr {
+      border-bottom: 1px solid var(--cream-dark);
+      transition: background 0.15s ease;
+    }
+
+    .prompt-log tbody tr:last-child { border-bottom: none; }
+    .prompt-log tbody tr:hover { background: var(--cream); }
+
+    .prompt-log td {
+      padding: 14px 18px;
+      color: var(--ink-mid);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .prompt-log td:first-child {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold-dark);
+      text-align: center;
+      width: 48px;
+      font-weight: 600;
+    }
+
+    .prompt-log td.prompt-text {
+      font-family: var(--font-body);
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .prompt-log td.intent-text {
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .quality-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .quality-pill.strong  { background: #e8f5e9; color: #2e7d32; }
+    .quality-pill.good    { background: #fff8e1; color: #8a6e22; }
+    .quality-pill.weak    { background: #fce4ec; color: #c62828; }
+
+    /* ============================================================
+       ANALYSIS SECTION  ← STUDENT FILLS IN
+       ============================================================ */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .analysis-card {
+      background: white;
+      border: 1px solid var(--cream-dark);
+      border-bottom: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .analysis-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .analysis-card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .analysis-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .analysis-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .analysis-card p.filled {
+      font-style: normal;
+      color: var(--ink-mid);
+    }
+
+    /* ============================================================
+       REFLECTION PROSE  ← STUDENT FILLS IN
+       ============================================================ */
+    .reflection-body {
+      background: white;
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius);
+      padding: 40px 44px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .reflection-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 28px 0 12px;
+    }
+
+    .reflection-body h3:first-child { margin-top: 0; }
+
+    .reflection-body p {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .reflection-body p.placeholder {
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+
+    .reflection-body p:last-child { margin-bottom: 0; }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--gold);
+      margin: 28px 0;
+      padding: 12px 24px;
+      background: var(--cream);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem !important;
+      color: var(--gold-dark) !important;
+      line-height: 1.6 !important;
+      margin: 0 !important;
+    }
+
+    /* ============================================================
+       FINAL ESSAY EMBED  ← STUDENT PASTES FINAL ESSAY
+       ============================================================ */
+    .essay-wrap {
+      background: white;
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .essay-titlebar {
+      background: var(--ink);
+      color: var(--gold-light);
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .essay-titlebar span { color: var(--ink-muted); font-family: var(--font-display); font-style: italic; font-size: 0.85rem; letter-spacing: 0; text-transform: none; }
+
+    .essay-body {
+      padding: 40px 44px;
+      columns: 1;
+    }
+
+    .essay-body h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .essay-body .byline {
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .essay-body p {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      margin-bottom: 18px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .essay-body p.placeholder {
+      font-style: italic;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    /* ============================================================
+       DOWNLOAD / TRANSCRIPT LINK
+       ============================================================ */
+    .doc-link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-dark);
+      transition: all 0.2s ease;
+    }
+
+    .doc-link:hover {
+      background: var(--gold-dark);
+      color: var(--cream);
+      border-color: var(--gold-dark);
+    }
+
+    .doc-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--ink);
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 40px 5vw;
+      margin-top: 64px;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    footer .footer-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    footer .footer-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--gold-dark);
+      margin: 14px auto;
+    }
+
+    /* ============================================================
+       SECTION PADDING
+       ============================================================ */
+    .section-block {
+      padding: 56px 0 0;
+    }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp  { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 600px) {
+      .intro-card,
+      .reflection-body,
+      .essay-body { padding: 28px 20px; }
+      .analysis-grid { grid-template-columns: 1fr; }
+      .prompt-log thead th:nth-child(3),
+      .prompt-log td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- ============================================================
+       MASTHEAD
+       STUDENT: Replace [Your Name], [Essay Topic], [Course Name]
+       ============================================================ -->
+  <div class="masthead">
+    <div class="masthead-course">
+      <!-- Replace with your course name and code -->
+      [Course Name] · Prompt Engineering Assignment
+    </div>
+    <h1>The Art of the<br><em>Considered Prompt</em></h1>
+    <div class="masthead-name">
+      <!-- Replace with your name -->
+      A Portfolio by [Your Name]
+    </div>
+    <div class="masthead-gold-rule"></div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 1 — INTRODUCTION
+       STUDENT: Write 2–3 short paragraphs introducing yourself,
+       your chosen topic, and what you hoped to learn.
+       ============================================================ -->
+  <div class="section-block page">
+
+    <div class="rule-ornament"><span>✦</span></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">I · Introduction</div>
+      <h2>About This <em>Portfolio</em></h2>
+    </div>
+
+    <div class="intro-card">
+      <!-- STUDENT: Replace the placeholder paragraphs below with your own writing -->
+      <p class="placeholder">
+        [ Write a short introduction here. Who are you? What drew you to this assignment?
+        What did you hope to discover about working with AI? 2–3 sentences is fine. ]
+      </p>
+
+      <p class="placeholder">
+        [ Describe your chosen essay topic and why you selected it. What angle did you
+        want the essay to take? What did a "good" version look like in your mind before
+        you started? ]
+      </p>
+
+      <!-- STUDENT: Replace [Your Essay Topic] below -->
+      <div class="topic-badge">Essay Topic: [Your Essay Topic]</div>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 2 — PROMPT LOG
+       STUDENT: Add a row for every prompt you wrote.
+       Duplicate the <tr> block as many times as needed.
+       quality-pill classes: "strong" | "good" | "weak"
+       ============================================================ -->
+  <div class="section-block page">
+
+    <div class="rule-ornament"><span>✦</span></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">II · Prompt Log</div>
+      <h2>The <em>Conversation</em> Record</h2>
+    </div>
+
+    <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:24px; text-align:center; font-style:italic;">
+      Every prompt submitted to ChatGPT, in order — alongside the intent behind each one.
+    </p>
+
+    <div class="prompt-log-wrap">
+      <table class="prompt-log">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Prompt</th>
+            <th>My Intent</th>
+            <th>Self-Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ── ROW TEMPLATE — duplicate this block for each prompt ── -->
+          <tr>
+            <td>1</td>
+            <td class="prompt-text">
+              <!-- Paste your exact prompt here -->
+              Write an 800-word essay about [your topic].
+            </td>
+            <td class="intent-text">
+              <!-- Explain what you were trying to achieve -->
+              Establish a baseline draft to work from.
+            </td>
+            <td><span class="quality-pill good">Good</span></td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td class="prompt-text">
+              <!-- Paste your exact prompt here -->
+              [ Your prompt #2 ]
+            </td>
+            <td class="intent-text">[ Your intent for prompt #2 ]</td>
+            <td><span class="quality-pill weak">Weak</span></td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td class="prompt-text">[ Your prompt #3 ]</td>
+            <td class="intent-text">[ Your intent ]</td>
+            <td><span class="quality-pill strong">Strong</span></td>
+          </tr>
+
+          <!-- Add more rows here… -->
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Link to the full .docx transcript -->
+    <div class="doc-link-row">
+      <a href="transcript.docx" class="doc-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Download Full Transcript (.docx)
+      </a>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 3 — ANALYSIS BY DIMENSION
+       STUDENT: Fill in each of the five analysis cards.
+       Replace the placeholder <p> text with your own observations.
+       ============================================================ -->
+  <div class="section-block page">
+
+    <div class="rule-ornament"><span>✦</span></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">III · Analysis</div>
+      <h2>Five <em>Dimensions</em> of Prompt Quality</h2>
+    </div>
+
+    <div class="analysis-grid">
+
+      <div class="analysis-card">
+        <div class="analysis-card-icon">🎯</div>
+        <h3>Specificity</h3>
+        <p class="placeholder">
+          [ Were your prompts precise or vague? Pick one prompt that was too broad
+          and one that was sharply targeted. What was the difference in the output? ]
+        </p>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-card-icon">🔗</div>
+        <h3>Context-Awareness</h3>
+        <p class="placeholder">
+          [ Did you reference earlier outputs in your prompts? When you did, how did
+          ChatGPT respond differently than when you didn't? ]
+        </p>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-card-icon">🎭</div>
+        <h3>Role &amp; Tone Control</h3>
+        <p class="placeholder">
+          [ Did you instruct the model to adopt a voice, persona, or audience?
+          Give an example prompt and its effect on the writing style. ]
+        </p>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-card-icon">📐</div>
+        <h3>Constraint Setting</h3>
+        <p class="placeholder">
+          [ When did you set explicit limits — word counts, banned phrases, required
+          sections? How did constraints improve (or over-restrict) the output? ]
+        </p>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-card-icon">🔄</div>
+        <h3>Iteration Logic</h3>
+        <p class="placeholder">
+          [ Did each prompt build logically on the previous one, or did you jump
+          around? Describe a moment your sequence went off-track and how you corrected it. ]
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 4 — REFLECTIVE ESSAY
+       STUDENT: Write your 600–800 word reflection here.
+       Use the <h3> headings as a guide, or remove and rewrite freely.
+       ============================================================ -->
+  <div class="section-block page">
+
+    <div class="rule-ornament"><span>✦</span></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">IV · Reflection</div>
+      <h2>My <em>Thinking</em> in Full</h2>
+    </div>
+
+    <div class="reflection-body">
+
+      <h3>What I Set Out to Do</h3>
+      <p class="placeholder">
+        [ Describe your initial strategy. Did you plan your prompts in advance or improvise?
+        What did you expect to be the hardest part? ]
+      </p>
+
+      <h3>What Surprised Me</h3>
+      <p class="placeholder">
+        [ Describe a moment that genuinely surprised you — either because a prompt worked
+        far better than expected, or far worse. What did it reveal about how ChatGPT interprets
+        instructions? ]
+      </p>
+
+      <!-- STUDENT: Use the pull-quote block for a moment of insight -->
+      <div class="pull-quote">
+        <p>[ A key insight or quote from your process — e.g. "I realised that asking for
+        'better writing' produced nothing useful, but asking it to 'remove all passive
+        voice constructions' changed every paragraph." ]</p>
+      </div>
+
+      <h3>My Weakest Prompts — and Why</h3>
+      <p class="placeholder">
+        [ Identify two or three prompts you now consider failures. Be specific: what were
+        you trying to achieve, what did ChatGPT actually produce, and what should the
+        prompt have said instead? ]
+      </p>
+
+      <h3>My Strongest Prompts — and Why</h3>
+      <p class="placeholder">
+        [ Identify two or three prompts that produced a genuinely improved output.
+        Explain what made them effective — was it specificity, a role instruction,
+        an example, a constraint, or something else? ]
+      </p>
+
+      <h3>What I Would Do Differently</h3>
+      <p class="placeholder">
+        [ If you were to repeat this exercise, how would you approach the first ten
+        prompts differently? What have you learned about the relationship between
+        prompt quality and output quality? ]
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 5 — FINAL ESSAY
+       STUDENT: Paste the final version of your AI-refined essay here.
+       Replace the placeholder paragraphs with your actual essay text.
+       ============================================================ -->
+  <div class="section-block page">
+
+    <div class="rule-ornament"><span>✦</span></div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">V · Final Essay</div>
+      <h2>The <em>Finished</em> Work</h2>
+    </div>
+
+    <div class="essay-wrap">
+      <div class="essay-titlebar">
+        Final Version · After All Prompts
+        <span>Generated &amp; refined via ChatGPT</span>
+      </div>
+      <div class="essay-body">
+
+        <!-- STUDENT: Replace [Essay Title] and [Your Name] -->
+        <h2>[Essay Title]</h2>
+        <div class="byline">Refined by [Your Name] via ChatGPT prompt engineering</div>
+
+        <!-- STUDENT: Paste your final essay paragraphs here -->
+        <p class="placeholder">[ Paste your final essay here, one &lt;p&gt; tag per paragraph. ]</p>
+        <p class="placeholder">[ Continue… ]</p>
+
+      </div>
+    </div>
+
+    <div class="doc-link-row">
+      <a href="transcript.docx" class="doc-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Download Full Transcript (.docx)
+      </a>
+      <a href="analysis.docx" class="doc-link" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Download Analysis (.docx)
+      </a>
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================
+       FOOTER
+       STUDENT: Replace [Your Name] and [Course Name]
+       ============================================================ -->
+  <footer>
+    <div class="footer-name">[Your Name]</div>
+    <div class="footer-rule"></div>
+    <div>Prompt Engineering Portfolio · [Course Name] · [Year]</div>
+    <div style="margin-top:6px; opacity:0.5;">Built on the course GitHub template</div>
+  </footer>
+
+</main>
+</body>
+</html>
